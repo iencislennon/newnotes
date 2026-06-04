@@ -14,8 +14,12 @@ router = APIRouter(
     prefix='/auth',
     tags=['auth']
 )
+from dotenv import load_dotenv
+import os
 
-SECRET_KEY = "bhiruweoty3482r9uwpfyGJFesfeeawweVIfeAKrfw4esZB34rwjbehkskDLIHhdafwbvgwi48t903roghfiesbuvdkxjznk"
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = 'HS256'
 
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl='auth/token')
