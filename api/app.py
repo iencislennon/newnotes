@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from contextlib import asynccontextmanager
 from sqlalchemy import select
 from uuid import UUID
+import api.auth as auth
 
 @asynccontextmanager
 async def lifespan(app:FastAPI):
@@ -11,6 +12,7 @@ async def lifespan(app:FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
+app.include_router(auth.router)
 
 @app.post('/upload')
 async def upload_note(title:str = Form(""), info:str = Form(""), session: AsyncSession = Depends(get_async_session)):

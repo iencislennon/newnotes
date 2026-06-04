@@ -11,11 +11,17 @@ class Base(DeclarativeBase):
     pass
 
 class Note(Base):
-    __tablename__ =  "note()"
+    __tablename__ =  "note"
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     title = Column(String)
     info = Column(String)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+class User(Base):
+    __tablename__ = "user"
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_name = Column(String, nullable=False)
+    hashed_password = Column(String)
 
 engine = create_async_engine(DATABASE_URL)
 
